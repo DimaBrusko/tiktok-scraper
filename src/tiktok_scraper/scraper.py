@@ -103,17 +103,20 @@ class TikTokScraper:
             raise ScraperError("TikTok did not return search results")
 
         items: dict[str, dict[str, Any]] = {}
+        offset = 0
         while True:
             data = response.data or {}
             for item in data.get("item_list") or []:
                 if is_regular_item(item):
                     items.setdefault(str(item["id"]), item)
-            if len(items) >= self.videos_limit or not data.get("has_more"):
+            cursor = to_int(data.get("cursor"))
+            if len(items) >= self.videos_limit or not data.get("has_more") or cursor is None or cursor <= offset:
                 break
+            offset = cursor
             log.info("Got %d videos so far, loading more results", len(items))
             response = await self._request(
                 Endpoint.SEARCH,
-                search_key(self.keyword, data.get("cursor", 0)),
+                search_key(self.keyword, offset),
                 self._scroll_results,
                 self._scroll_results,
                 "more search results",
@@ -121,6 +124,8 @@ class TikTokScraper:
             if response is None:
                 break
 
+        if not items:
+            raise ScraperError(f"TikTok returned no videos for {self.keyword!r}")
         selected = list(items.values())[: self.videos_limit]
         if len(selected) < self.videos_limit:
             log.warning("Only %d videos found for %r", len(selected), self.keyword)

@@ -6,7 +6,7 @@ from tiktok_scraper import guard as guard_module
 from tiktok_scraper import scraper as scraper_module
 from tiktok_scraper.collector import ApiCollector, Endpoint, search_key
 from tiktok_scraper.guard import Guard
-from tiktok_scraper.scraper import TikTokScraper
+from tiktok_scraper.scraper import ScraperError, TikTokScraper
 
 
 @pytest.fixture(autouse=True)
@@ -77,6 +77,28 @@ async def test_search_skips_ads_and_paginates(scraper, search_page):
 
     assert [i["id"] for i in items] == [i["id"] for i in search_page["item_list"][1:3]]
     assert (Endpoint.SEARCH, search_key("cats", 12)) in scraper.collector.responses
+
+
+async def test_search_stops_when_cursor_does_not_advance(scraper, search_page):
+    page = dict(search_page, item_list=search_page["item_list"][:1], has_more=1, cursor=0)
+    submit, _ = make_action(scraper, Endpoint.SEARCH, {"keyword": "cats", "offset": "0"}, [json.dumps(page).encode()])
+    scroll, scrolls = make_action(scraper, Endpoint.SEARCH, {"keyword": "cats", "offset": "0"}, [])
+    scraper._submit_search = submit
+    scraper._scroll_results = scroll
+
+    items = await scraper.search()
+
+    assert [i["id"] for i in items] == [search_page["item_list"][0]["id"]]
+    assert scrolls == []
+
+
+async def test_search_without_videos_fails(scraper, search_page):
+    page = dict(search_page, item_list=[], has_more=0)
+    submit, _ = make_action(scraper, Endpoint.SEARCH, {"keyword": "cats", "offset": "0"}, [json.dumps(page).encode()])
+    scraper._submit_search = submit
+
+    with pytest.raises(ScraperError):
+        await scraper.search()
 
 
 async def test_collect_video_keeps_only_own_comments(scraper, search_page, comment_page):
