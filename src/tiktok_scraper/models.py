@@ -105,7 +105,7 @@ class Video(BaseModel):
     location: Location | None = None
     is_photo_post: bool = False
     is_ad: bool | None = None
-    ai_generated_label: str | None = None
+    aigc_label: str | None = None
     duet_enabled: bool | None = None
     stitch_enabled: bool | None = None
     share_enabled: bool | None = None

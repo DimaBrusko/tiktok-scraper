@@ -182,7 +182,7 @@ def parse_video(
         location=parse_location(item),
         is_photo_post=bool(item.get("imagePost")),
         is_ad=item.get("isAd"),
-        ai_generated_label=item.get("AIGCDescription") or None,
+        aigc_label=item.get("AIGCDescription") or None,
         duet_enabled=item.get("duetEnabled"),
         stitch_enabled=item.get("stitchEnabled"),
         share_enabled=item.get("shareEnabled"),
