@@ -51,7 +51,7 @@ async def test_unsolved_captcha_reloads_once_then_aborts(fake_page, monkeypatch)
     assert fake_page.reloads == 1
 
 
-async def test_captcha_gone_after_reload_continues(fake_page, monkeypatch):
+async def test_page_is_reloaded_once_per_run(fake_page, monkeypatch):
     guard = Guard(fake_page, ApiCollector(), captcha_timeout=1)
     fake_page.shown.add(CAPTCHA_SELECTOR)
 
@@ -65,4 +65,9 @@ async def test_captcha_gone_after_reload_continues(fake_page, monkeypatch):
     monkeypatch.setattr(guard, "_wait_hidden", never_hidden)
     monkeypatch.setattr(fake_page, "reload", reload)
     await guard.check()
+    assert fake_page.reloads == 1
+
+    fake_page.shown.add(CAPTCHA_SELECTOR)
+    with pytest.raises(CaptchaError):
+        await guard.check()
     assert fake_page.reloads == 1

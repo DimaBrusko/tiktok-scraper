@@ -40,6 +40,7 @@ class Guard:
         self.page = page
         self.collector = collector
         self.captcha_timeout = captcha_timeout
+        self._reloaded = False
 
     def _shown(self, selector: str) -> Locator:
         return self.page.locator(selector).filter(visible=True).first
@@ -102,11 +103,15 @@ class Guard:
         if await self._wait_hidden(CAPTCHA_SELECTOR, self.captcha_timeout):
             log.info("Captcha solved, continuing")
             return
-        log.warning("Captcha not solved in time, reloading the page once")
-        await self.page.reload(wait_until="domcontentloaded")
-        await asyncio.sleep(RELOAD_SETTLE)
-        if await self.captcha_visible():
-            raise CaptchaError("captcha was not solved; rerun the scraper and solve it in the browser window")
+        # One reload per run, so an unattended run ends instead of waiting forever.
+        if not self._reloaded:
+            self._reloaded = True
+            log.warning("Captcha not solved in time, reloading the page once")
+            await self.page.reload(wait_until="domcontentloaded")
+            await asyncio.sleep(RELOAD_SETTLE)
+            if not await self.captcha_visible():
+                return
+        raise CaptchaError("captcha was not solved; rerun the scraper and solve it in the browser window")
 
     async def wait_for_login(self) -> None:
         log.warning("Login required: log in in the browser window (waiting up to %ss)", int(self.captcha_timeout))
