@@ -250,7 +250,7 @@ class TikTokScraper:
 
     async def _open_video(self, item: dict[str, Any]) -> None:
         video_id = str(item["id"])
-        link =self.page.locator(f"{VIDEO_TILE} a[href*='/{video_id}']").first
+        link = self.page.locator(f"{VIDEO_TILE} a[href*='/{video_id}']").first
         if await link.count():
             try:
                 await link.scroll_into_view_if_needed(timeout=CLICK_TIMEOUT)
