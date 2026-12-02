@@ -1,0 +1,60 @@
+{
+ "status_code": 0,
+ "comments": [
+  {
+   "cid": "7707813737957442311",
+   "aweme_id": "7706191862138277138",
+   "text": "I need a female friend",
+   "create_time": 1794615556,
+   "digg_count": 0,
+   "reply_comment_total": 4,
+   "comment_language": "en",
+   "is_author_digged": false,
+   "stick_position": 0,
+   "author_pin": false,
+   "text_extra": [],
+   "image_list": null,
+   "status": 1,
+   "user": {
+    "uid": "7642346725630526484",
+    "unique_id": "_charles_billion_",
+    "nickname": "DÊSTÎÑY",
+    "sec_uid": "MS4wLjABAAAAgZ4so2qCzXQtzX-gUt5OOm09b2ekx72pps8HCiISim9HXqFnobKGQkY2bgrRFs5k",
+    "avatar_thumb": {
+     "url_list": [
+      "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/af945326d9d9675b8e3c97ee048686de~tplv-tiktokx-cropcenter:100:100.jpg"
+     ]
+    }
+   }
+  },
+  {
+   "cid": "7711788995253420821",
+   "aweme_id": "7706191862138277138",
+   "text": "Первый просто маленькая цундерк",
+   "create_time": 1795540814,
+   "digg_count": 37,
+   "reply_comment_total": 0,
+   "comment_language": "ru",
+   "is_author_digged": false,
+   "stick_position": 0,
+   "author_pin": false,
+   "text_extra": [],
+   "image_list": null,
+   "status": 1,
+   "user": {
+    "uid": "7158098466760279042",
+    "unique_id": "important3322",
+    "nickname": "_HIM_",
+    "sec_uid": "MS4wLjABAAAADICa6Ns85_HUo7YKgLLomQTNg1iBJvmSIqvNLyrxUmmNWZ1eG1DcEgo55bNTWj0_",
+    "avatar_thumb": {
+     "url_list": [
+      "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/0a43e084ddfa736d57ce946e64f563b9~tplv-tiktokx-cropcenter:100:100.jpg"
+     ]
+    }
+   }
+  }
+ ],
+ "cursor": 20,
+ "has_more": 1,
+ "total": 142
+}

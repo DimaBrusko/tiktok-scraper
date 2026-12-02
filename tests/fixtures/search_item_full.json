@@ -1,0 +1,388 @@
+{
+ "status_code": 0,
+ "item_list": [
+  {
+   "id": "7706191862138277138",
+   "desc": "so cute #catsoftiktok #fyp #kitten #foryou #cutecat ",
+   "createTime": 1794237617,
+   "author": {
+    "id": "7644302491875001351",
+    "uniqueId": "kittensklout",
+    "nickname": "kloutkittens",
+    "avatarThumb": "https://p19-common-sign.tiktokcdn.com/tos-alisg-avt-0068/df2b186e4555b4928af230e9bb4a2234~tplv-tiktokx-cropcenter:100:100.jpeg",
+    "avatarMedium": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/df2b186e4555b4928af230e9bb4a2234~tplv-tiktokx-cropcenter:720:720.jpeg",
+    "avatarLarger": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/df2b186e4555b4928af230e9bb4a2234~tplv-tiktokx-cropcenter:1080:1080.jpeg",
+    "signature": "Cute kittens every day! Follow for more🥺❤️\n🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾 \n⭐ Members can have their cat in video! ⭐",
+    "verified": false,
+    "secUid": "MS4wLjABAAAA96VWZGAfVyDAny9fZFO2LcchURSD3ir05Eyi5v88wz52xu_TUb7yKr-IlJflWDzT",
+    "privateAccount": false
+   },
+   "authorStats": {
+    "followingCount": 26,
+    "followerCount": 325100,
+    "heartCount": 53400000,
+    "videoCount": 370,
+    "diggCount": 1362,
+    "heart": 53400000,
+    "friendCount": 0
+   },
+   "authorStatsV2": {
+    "followingCount": "26",
+    "followerCount": "325100",
+    "heartCount": "53400000",
+    "videoCount": "370",
+    "diggCount": "1362",
+    "heart": "53400000",
+    "friendCount": "0"
+   },
+   "stats": {
+    "diggCount": 55700,
+    "shareCount": 32400,
+    "commentCount": 142,
+    "playCount": 290800,
+    "collectCount": 3829
+   },
+   "statsV2": {
+    "diggCount": "55700",
+    "shareCount": "32400",
+    "commentCount": "142",
+    "playCount": "290800",
+    "collectCount": "3829",
+    "repostCount": "0"
+   },
+   "music": {
+    "id": "7338120406727378946",
+    "title": "Solo piano Ghibli style melancholy waltz(1527157)",
+    "playUrl": "https://sf58-ies-music-sg.tiktokcdn.com/obj/tos-alisg-ve-2774/oMdtggIGSceDFHfAeLHYapMx2ELRFzFrhpCVwA",
+    "coverThumb": "https://p77-sg.tiktokcdn.com/aweme/100x100/tos-alisg-v-2774/08d30489a31241df855c3f1e1f0b2711.jpeg",
+    "coverMedium": "https://p77-sg.tiktokcdn.com/aweme/200x200/tos-alisg-v-2774/08d30489a31241df855c3f1e1f0b2711.jpeg",
+    "coverLarge": "https://p77-sg.tiktokcdn.com/aweme/720x720/tos-alisg-v-2774/08d30489a31241df855c3f1e1f0b2711.jpeg",
+    "authorName": "MaSssuguMusic",
+    "original": false,
+    "duration": 69
+   },
+   "challenges": [
+    {
+     "id": "1601336200518658",
+     "title": "catsoftiktok"
+    },
+    {
+     "id": "229207",
+     "title": "fyp"
+    },
+    {
+     "id": "6845",
+     "title": "kitten"
+    },
+    {
+     "id": "42164",
+     "title": "foryou"
+    },
+    {
+     "id": "34199",
+     "title": "cutecat"
+    }
+   ],
+   "textExtra": [
+    {
+     "awemeId": "",
+     "start": 8,
+     "end": 21,
+     "hashtagName": "catsoftiktok",
+     "hashtagId": "1601336200518658",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    },
+    {
+     "awemeId": "",
+     "start": 22,
+     "end": 26,
+     "hashtagName": "fyp",
+     "hashtagId": "229207",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    },
+    {
+     "awemeId": "",
+     "start": 27,
+     "end": 34,
+     "hashtagName": "kitten",
+     "hashtagId": "6845",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    },
+    {
+     "awemeId": "",
+     "start": 35,
+     "end": 42,
+     "hashtagName": "foryou",
+     "hashtagId": "42164",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    },
+    {
+     "awemeId": "",
+     "start": 43,
+     "end": 51,
+     "hashtagName": "cutecat",
+     "hashtagId": "34199",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    }
+   ],
+   "video": {
+    "id": "7706191862138277138",
+    "height": 1024,
+    "width": 576,
+    "duration": 61,
+    "ratio": "540p",
+    "cover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAxDdAjIjItAK47ffDEAX0DVAUAFEDueEAyS54~tplv-tiktokx-origin.image",
+    "originCover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/ooX44IrID7GSeC5rAEfLAkA5YFXe2VDI3jCjtx~tplv-tiktokx-origin.image",
+    "dynamicCover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAxDdAjIjItAK47ffDEAX0DVAUAFEDueEAyS54~tplv-tiktokx-origin.image",
+    "playAddr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-pve-0037c001/owQjIgDSjy24APDVXFXefWI9ESjIrEEA4xeZC4/",
+    "downloadAddr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c815-sg/oUHSI4CXrDA6BeF5SeFjDjVQ8IYArC14E7fUEE/",
+    "bitrate": 293141,
+    "format": "mp4",
+    "codecType": "h264",
+    "definition": "540p",
+    "size": 2247441
+   },
+   "isAd": false,
+   "textLanguage": "en",
+   "duetEnabled": true,
+   "stitchEnabled": true,
+   "shareEnabled": true,
+   "AIGCDescription": ""
+  },
+  {
+   "id": "7710886639639268615",
+   "desc": "#smartcat #funnycat ",
+   "createTime": 1795330719,
+   "author": {
+    "id": "7607841985052148754",
+    "uniqueId": "znd729",
+    "nickname": "Prob",
+    "avatarThumb": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/5921e473444fddebe7573d6497a1458a~tplv-tiktokx-cropcenter:100:100.jpeg",
+    "avatarMedium": "https://p19-common-sign.tiktokcdn.com/tos-alisg-avt-0068/5921e473444fddebe7573d6497a1458a~tplv-tiktokx-cropcenter:720:720.jpeg",
+    "avatarLarger": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/5921e473444fddebe7573d6497a1458a~tplv-tiktokx-cropcenter:1080:1080.jpeg",
+    "signature": "Ddrfut",
+    "verified": false,
+    "secUid": "MS4wLjABAAAAQmd6UNrLnjU1y8KrcngOVUYJtiNfKN4qY-ccAhwMyFHVmzIoahjIXzZb9d0cxmOn",
+    "privateAccount": false
+   },
+   "authorStats": {
+    "followingCount": 3,
+    "followerCount": 1586,
+    "heartCount": 255200,
+    "videoCount": 398,
+    "diggCount": 1838,
+    "heart": 255200,
+    "friendCount": 0
+   },
+   "authorStatsV2": {
+    "followingCount": "3",
+    "followerCount": "1586",
+    "heartCount": "255200",
+    "videoCount": "398",
+    "diggCount": "1838",
+    "heart": "255200",
+    "friendCount": "0"
+   },
+   "stats": {
+    "diggCount": 12800,
+    "shareCount": 3029,
+    "commentCount": 224,
+    "playCount": 57500,
+    "collectCount": 919
+   },
+   "statsV2": {
+    "diggCount": "12800",
+    "shareCount": "3029",
+    "commentCount": "224",
+    "playCount": "57500",
+    "collectCount": "919",
+    "repostCount": "0"
+   },
+   "music": {
+    "id": "7542721319977093174",
+    "title": "Ambience-Countryside-Birds_OBIN_038",
+    "playUrl": null,
+    "coverThumb": "https://p16-sign-sg.tiktokcdn.com/tos-alisg-v-2774/oYIZXDoCRpZaLyyaDAI3srFFtAABTgfjEKtA4f~100x100.jpeg",
+    "coverMedium": "https://p16-sign-sg.tiktokcdn.com/tos-alisg-v-2774/oYIZXDoCRpZaLyyaDAI3srFFtAABTgfjEKtA4f~200x200.jpeg",
+    "coverLarge": "https://p16-sign-sg.tiktokcdn.com/tos-alisg-v-2774/oYIZXDoCRpZaLyyaDAI3srFFtAABTgfjEKtA4f~720x720.jpeg",
+    "authorName": "Sound Ideas",
+    "original": false,
+    "duration": 64
+   },
+   "challenges": [
+    {
+     "id": "8430710",
+     "title": "smartcat"
+    },
+    {
+     "id": "205012",
+     "title": "funnycat"
+    }
+   ],
+   "textExtra": [
+    {
+     "awemeId": "",
+     "start": 0,
+     "end": 9,
+     "hashtagName": "smartcat",
+     "hashtagId": "8430710",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    },
+    {
+     "awemeId": "",
+     "start": 10,
+     "end": 19,
+     "hashtagName": "funnycat",
+     "hashtagId": "205012",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    }
+   ],
+   "video": {
+    "id": "7710886639639268615",
+    "height": 1024,
+    "width": 576,
+    "duration": 5,
+    "ratio": "540p",
+    "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oklU1AIzkDBEw9AlI4YCAWxCRuiJIgBizK4Mfc~tplv-tiktokx-origin.image",
+    "originCover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oMLgEZbAgJmRAQ6qruQAjDFAEIBCcpfkBCCiDf~tplv-tiktokx-origin.image",
+    "dynamicCover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/ogI3C1ECEAUiXwIxz9IAwiiAklBaBgB7MfRlJu~tplv-tiktokx-origin.image",
+    "playAddr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-pve-0037c001/ogCICeDERIZAqcPfmMQSj6DrpViFEBLpBgcJkA/",
+    "downloadAddr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c815-sg/oQ692UAMBE8PRCzkAEiQuwIlBAfb1BAIiuwxCg/",
+    "bitrate": 980782,
+    "format": "mp4",
+    "codecType": "h264",
+    "definition": "540p",
+    "size": 621203
+   },
+   "isAd": false,
+   "textLanguage": "un",
+   "duetEnabled": true,
+   "stitchEnabled": true,
+   "shareEnabled": true,
+   "AIGCDescription": ""
+  },
+  {
+   "id": "7714498115197308173",
+   "desc": "One aWoo and one HONK for you from Burd Burd the talking kitty cat 🥰 #burdburd ",
+   "createTime": 1796171573,
+   "author": {
+    "id": "7342268554987570218",
+    "uniqueId": "burdburdthecat",
+    "nickname": "Burd Burd",
+    "avatarThumb": "https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:100:100.jpeg",
+    "avatarMedium": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:720:720.jpeg",
+    "avatarLarger": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:1080:1080.jpeg",
+    "signature": "Email -> Hello@BurdBurdTheCat.com ❤️\n\nMy mum -> @Cait Leary 🌸",
+    "verified": false,
+    "secUid": "MS4wLjABAAAA5uhifG55b1P7BBh-HbOqV0M4X9NIB7zlGZoJ_-GpWTrog4u32lrnK9WDq2zAw3nf",
+    "privateAccount": false
+   },
+   "authorStats": {
+    "followingCount": 8338,
+    "followerCount": 261000,
+    "heartCount": 24600000,
+    "videoCount": 525,
+    "diggCount": 8949,
+    "heart": 24600000,
+    "friendCount": 0
+   },
+   "authorStatsV2": {
+    "followingCount": "8338",
+    "followerCount": "261000",
+    "heartCount": "24600000",
+    "videoCount": "525",
+    "diggCount": "8949",
+    "heart": "24600000",
+    "friendCount": "0"
+   },
+   "stats": {
+    "diggCount": 1888,
+    "shareCount": 106,
+    "commentCount": 38,
+    "playCount": 8182,
+    "collectCount": 76
+   },
+   "statsV2": {
+    "diggCount": "1888",
+    "shareCount": "106",
+    "commentCount": "38",
+    "playCount": "8182",
+    "collectCount": "76",
+    "repostCount": "0"
+   },
+   "music": {
+    "id": "7714498130233789197",
+    "title": "original sound",
+    "playUrl": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-v-2370c799-sg/oQfP4AgDfCEh1cApADJrZzBsZEDSFUANT2AEaj/",
+    "coverThumb": "https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:100:100.jpeg",
+    "coverMedium": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:720:720.jpeg",
+    "coverLarge": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/fcfd589b6dd0eeccf85747b983f2b3a6~tplv-tiktokx-cropcenter:1080:1080.jpeg",
+    "authorName": "Burd Burd",
+    "original": true,
+    "duration": 23
+   },
+   "challenges": [
+    {
+     "id": "1652701199382530",
+     "title": "burdburd"
+    }
+   ],
+   "textExtra": [
+    {
+     "awemeId": "",
+     "start": 70,
+     "end": 79,
+     "hashtagName": "burdburd",
+     "hashtagId": "1652701199382530",
+     "type": 1,
+     "isCommerce": false,
+     "subType": 0
+    }
+   ],
+   "video": {
+    "id": "7714498115197308173",
+    "height": 1280,
+    "width": 720,
+    "duration": 23,
+    "ratio": "720p",
+    "cover": "https://p19-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oIe7vXEQIDgrD3DfWZFSP1MVQzacREAhDB2RD7~tplv-tiktokx-origin.image",
+    "originCover": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/o0eeHF0QkZjxHgfg2CXWAzgMAgkYcHpm8sHIWu~tplv-tiktokx-origin.image",
+    "dynamicCover": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMZ71BI9NCBKwOABIhYCAGrPopizIh3iFuPwfZ~tplv-tiktokx-origin.image",
+    "playAddr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/ogQ3rBofI1iOUpB2AOBPKNi7W1AhwA9IwTZFEC/",
+    "bitrate": 1926314,
+    "format": "mp4",
+    "codecType": "h264",
+    "definition": "720p",
+    "size": 5608465
+   },
+   "isAd": false,
+   "textLanguage": "en",
+   "duetEnabled": true,
+   "stitchEnabled": true,
+   "shareEnabled": true,
+   "AIGCDescription": "",
+   "poi": {
+    "id": "22535796491408709",
+    "name": "Kips Bay",
+    "address": "New York, United States",
+    "category": "Місце й адреса"
+   }
+  }
+ ],
+ "has_more": 1,
+ "cursor": 12
+}
