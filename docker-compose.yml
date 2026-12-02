@@ -1,0 +1,22 @@
+services:
+  scraper:
+    build: .
+    image: tiktok-scraper
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:6080:6080"
+    command:
+      - --keyword
+      - ${KEYWORD:-cats}
+      - --videos
+      - ${VIDEOS:-5}
+      - --comments
+      - ${COMMENTS:-20}
+      - --captcha-timeout
+      - ${CAPTCHA_TIMEOUT:-600}
+    volumes:
+      - ./output:/app/output
+      - profile:/data/profile
+
+volumes:
+  profile:

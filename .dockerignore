@@ -1,0 +1,9 @@
+.git
+.github
+.venv
+.profile
+.idea
+debug
+output
+tests
+**/__pycache__
