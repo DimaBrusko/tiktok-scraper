@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -40,6 +41,8 @@ class FakeLocator:
         if state == "hidden":
             self.page.hidden.update(self.page.shown)
             self.page.shown.clear()
+        elif not self.page.visible(self.selector):
+            raise PlaywrightTimeoutError(f"{self.selector} is not visible")
 
 
 class FakePage:
