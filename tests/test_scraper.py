@@ -1,3 +1,4 @@
+import asyncio
 import json
 
 import pytest
@@ -20,6 +21,7 @@ def no_delays(monkeypatch):
     monkeypatch.setattr(scraper_module, "RETRY_TIMEOUT", 0.05)
     monkeypatch.setattr(scraper_module, "NO_COMMENTS_TIMEOUT", 0.05)
     monkeypatch.setattr(guard_module, "POLL_INTERVAL", 0.01)
+    monkeypatch.setattr(guard_module, "CAPTCHA_RENDER_TIMEOUT", 0.1)
 
 
 @pytest.fixture
@@ -160,7 +162,7 @@ async def test_captcha_after_empty_response_is_handled_before_retry(scraper, fak
 
     async def first_action():
         scraper.collector.feed(Endpoint.COMMENTS, {"aweme_id": "1"}, 200, b"")
-        fake_page.shown.add(guard_module.CAPTCHA_SELECTOR)
+        asyncio.get_running_loop().call_later(0.02, fake_page.shown.add, guard_module.CAPTCHA_SELECTOR)
 
     async def retry_action():
         scraper.collector.feed(Endpoint.COMMENTS, {"aweme_id": "1"}, 200, good)

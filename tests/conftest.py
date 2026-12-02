@@ -1,3 +1,4 @@
+import asyncio
 import json
 from pathlib import Path
 from typing import Any
@@ -41,8 +42,13 @@ class FakeLocator:
         if state == "hidden":
             self.page.hidden.update(self.page.shown)
             self.page.shown.clear()
-        elif not self.page.visible(self.selector):
-            raise PlaywrightTimeoutError(f"{self.selector} is not visible")
+            return
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout / 1000
+        while not self.page.visible(self.selector):
+            if loop.time() >= deadline:
+                raise PlaywrightTimeoutError(f"{self.selector} is not visible")
+            await asyncio.sleep(0.01)
 
 
 class FakePage:
