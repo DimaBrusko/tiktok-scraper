@@ -6,3 +6,4 @@ __pycache__/
 .idea/
 .profile/
 debug/
+.DS_Store
