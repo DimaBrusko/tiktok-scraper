@@ -95,4 +95,5 @@ uv run tiktok-scraper --keyword cats
 ```bash
 uv run pytest
 uv run ruff check .
+uv run ruff format --check .
 ```
