@@ -105,7 +105,7 @@ async def test_on_response_routes_api_and_ignores_rest(comment_page):
 
     await collector.on_response(FakeResponse("https://www.tiktok.com/api/explore/item_list/?x=1", {"a": 1}))
     await collector.on_response(
-        FakeResponse("https://www.tiktok.com/api/comment/list/?aweme_id=9&count=20&msToken=t", comment_page)
+        FakeResponse("https://www.tiktok.com/api/comment/list/?aweme_id=9&count=20&cursor=0", comment_page)
     )
     assert future.result().ok
     assert not collector.consume_captcha_signal()
