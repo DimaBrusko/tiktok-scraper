@@ -251,9 +251,9 @@ class TikTokScraper:
         video_id = str(item["id"])
         link =self.page.locator(f"{VIDEO_TILE} a[href*='/{video_id}']").first
         if await link.count():
-            await link.scroll_into_view_if_needed()
-            await pause(0.5, 1.2)
             try:
+                await link.scroll_into_view_if_needed(timeout=CLICK_TIMEOUT)
+                await pause(0.5, 1.2)
                 await link.click(timeout=CLICK_TIMEOUT)
                 await self.page.wait_for_url(re.compile(video_id), timeout=NAVIGATION_TIMEOUT)
                 return
