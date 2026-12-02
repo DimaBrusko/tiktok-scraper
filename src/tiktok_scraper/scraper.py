@@ -77,6 +77,7 @@ class TikTokScraper:
         return f"{TIKTOK_URL}/search/video?q={quote(self.keyword)}"
 
     async def run(self) -> list[CollectedVideo]:
+        await self.guard.watch_login_popup()
         await self.open_home()
         items = await self.search()
         collected = []
@@ -208,7 +209,6 @@ class TikTokScraper:
             log.warning("Browser action failed: %s", exc.message.splitlines()[0])
 
     async def _submit_search(self) -> None:
-        await self.guard.dismiss_login_popup()
         try:
             await self.page.locator(NAV_SEARCH).first.click()
             await pause(0.8, 1.6)
@@ -249,8 +249,7 @@ class TikTokScraper:
 
     async def _open_video(self, item: dict[str, Any]) -> None:
         video_id = str(item["id"])
-        await self.guard.dismiss_login_popup()
-        link = self.page.locator(f"{VIDEO_TILE} a[href*='/{video_id}']").first
+        link =self.page.locator(f"{VIDEO_TILE} a[href*='/{video_id}']").first
         if await link.count():
             await link.scroll_into_view_if_needed()
             await pause(0.5, 1.2)

@@ -24,6 +24,7 @@ LOGIN_SELECTOR = "#loginContainer, [data-e2e='login-modal']"
 LOGIN_CLOSE_SELECTOR = "[data-e2e='modal-close-inner-button']"
 POLL_INTERVAL = 0.5
 CAPTCHA_RENDER_TIMEOUT = 5.0
+POPUP_CLOSE_TIMEOUT = 3.0
 RELOAD_SETTLE = 5.0
 
 
@@ -56,6 +57,11 @@ class Guard:
 
     async def login_visible(self) -> bool:
         return await self._visible(LOGIN_SELECTOR)
+
+    async def watch_login_popup(self) -> None:
+        """Close the login suggestion before any click or typing it would block."""
+        # Playwright checks the handler locator in strict mode, so it must resolve to one element.
+        await self.page.add_locator_handler(self._shown(LOGIN_SELECTOR), self.dismiss_login_popup)
 
     async def await_response(self, future: asyncio.Future[ApiResponse], timeout: float) -> ApiResponse | None:
         """Wait for a response; time spent on a captcha does not count toward timeout."""
@@ -114,6 +120,10 @@ class Guard:
         raise CaptchaError("captcha was not solved; rerun the scraper and solve it in the browser window")
 
     async def wait_for_login(self) -> None:
+        """Wait for a manual login unless the login window is the closable suggestion."""
+        await self.dismiss_login_popup()
+        if await self._wait_hidden(LOGIN_SELECTOR, POPUP_CLOSE_TIMEOUT):
+            return
         log.warning("Login required: log in in the browser window (waiting up to %ss)", int(self.captcha_timeout))
         if not await self._wait_hidden(LOGIN_SELECTOR, self.captcha_timeout):
             raise LoginRequiredError("login was not completed in time")

@@ -4,7 +4,7 @@ import pytest
 
 from tiktok_scraper import guard as guard_module
 from tiktok_scraper.collector import ApiCollector, ApiResponse, Endpoint
-from tiktok_scraper.guard import CAPTCHA_SELECTOR, CaptchaError, Guard
+from tiktok_scraper.guard import CAPTCHA_SELECTOR, LOGIN_SELECTOR, CaptchaError, Guard, LoginRequiredError
 
 
 @pytest.fixture(autouse=True)
@@ -71,3 +71,37 @@ async def test_page_is_reloaded_once_per_run(fake_page, monkeypatch):
     with pytest.raises(CaptchaError):
         await guard.check()
     assert fake_page.reloads == 1
+
+
+async def test_closable_login_popup_is_not_a_login_wall(fake_page, monkeypatch):
+    guard = Guard(fake_page, ApiCollector(), captcha_timeout=1)
+    fake_page.shown.add(LOGIN_SELECTOR)
+    waits = []
+
+    async def dismiss():
+        fake_page.shown.discard(LOGIN_SELECTOR)
+
+    async def wait_hidden(selector, timeout):
+        waits.append(timeout)
+        return not fake_page.visible(selector)
+
+    monkeypatch.setattr(guard, "dismiss_login_popup", dismiss)
+    monkeypatch.setattr(guard, "_wait_hidden", wait_hidden)
+    await guard.wait_for_login()
+    assert waits == [guard_module.POPUP_CLOSE_TIMEOUT]
+
+
+async def test_login_window_that_stays_requires_login(fake_page, monkeypatch):
+    guard = Guard(fake_page, ApiCollector(), captcha_timeout=1)
+    fake_page.shown.add(LOGIN_SELECTOR)
+
+    async def ignore():
+        return None
+
+    async def wait_hidden(selector, timeout):
+        return not fake_page.visible(selector)
+
+    monkeypatch.setattr(guard, "dismiss_login_popup", ignore)
+    monkeypatch.setattr(guard, "_wait_hidden", wait_hidden)
+    with pytest.raises(LoginRequiredError):
+        await guard.wait_for_login()
