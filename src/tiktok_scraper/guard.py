@@ -1,0 +1,124 @@
+"""Waiting for API responses while watching for captcha and login walls."""
+
+import asyncio
+import logging
+
+from playwright.async_api import Error as PlaywrightError
+from playwright.async_api import Locator, Page
+
+from .collector import ApiCollector, ApiResponse
+
+log = logging.getLogger(__name__)
+
+CAPTCHA_SELECTOR = ", ".join(
+    [
+        "#captcha-verify-container-main-page",
+        "#captcha_container",
+        ".captcha-verify-container",
+        ".captcha_verify_container",
+        "[id^='secsdk-captcha']",
+        "iframe[src*='captcha']",
+    ]
+)
+LOGIN_SELECTOR = "#loginContainer, [data-e2e='login-modal']"
+LOGIN_CLOSE_SELECTOR = "[data-e2e='modal-close-inner-button']"
+POLL_INTERVAL = 0.5
+CAPTCHA_RENDER_TIMEOUT = 5.0
+RELOAD_SETTLE = 5.0
+
+
+class CaptchaError(RuntimeError):
+    pass
+
+
+class LoginRequiredError(RuntimeError):
+    pass
+
+
+class Guard:
+    def __init__(self, page: Page, collector: ApiCollector, captcha_timeout: float) -> None:
+        self.page = page
+        self.collector = collector
+        self.captcha_timeout = captcha_timeout
+
+    def _shown(self, selector: str) -> Locator:
+        return self.page.locator(selector).filter(visible=True).first
+
+    async def _visible(self, selector: str) -> bool:
+        try:
+            return await self._shown(selector).count() > 0
+        except PlaywrightError:
+            return False
+
+    async def captcha_visible(self) -> bool:
+        return await self._visible(CAPTCHA_SELECTOR)
+
+    async def login_visible(self) -> bool:
+        return await self._visible(LOGIN_SELECTOR)
+
+    async def await_response(self, future: asyncio.Future[ApiResponse], timeout: float) -> ApiResponse | None:
+        """Wait for a response; time spent on a captcha does not count toward timeout."""
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
+        while loop.time() < deadline:
+            done, _ = await asyncio.wait({future}, timeout=POLL_INTERVAL)
+            if done:
+                return future.result()
+            if await self.captcha_appeared():
+                await self.handle_captcha()
+                deadline = loop.time() + timeout
+        return None
+
+    async def captcha_appeared(self) -> bool:
+        """Detect a captcha by its container or by requests to the verification service."""
+        if await self.captcha_visible():
+            return True
+        if not self.collector.consume_captcha_signal():
+            return False
+        try:
+            await self._shown(CAPTCHA_SELECTOR).wait_for(state="visible", timeout=CAPTCHA_RENDER_TIMEOUT * 1000)
+        except PlaywrightError:
+            return False
+        return True
+
+    async def check(self) -> None:
+        """Handle a captcha if one is on screen right now."""
+        if await self.captcha_appeared():
+            await self.handle_captcha()
+
+    async def handle_captcha(self) -> None:
+        log.warning("Captcha detected: solve it in the browser window (waiting up to %ss)", int(self.captcha_timeout))
+        if await self._wait_hidden(CAPTCHA_SELECTOR, self.captcha_timeout):
+            log.info("Captcha solved, continuing")
+            return
+        log.warning("Captcha not solved in time, reloading the page once")
+        await self.page.reload(wait_until="domcontentloaded")
+        await asyncio.sleep(RELOAD_SETTLE)
+        if await self.captcha_visible():
+            raise CaptchaError("captcha was not solved; rerun the scraper and solve it in the browser window")
+
+    async def wait_for_login(self) -> None:
+        log.warning("Login required: log in in the browser window (waiting up to %ss)", int(self.captcha_timeout))
+        if not await self._wait_hidden(LOGIN_SELECTOR, self.captcha_timeout):
+            raise LoginRequiredError("login was not completed in time")
+        log.info("Login completed, continuing")
+
+    async def dismiss_login_popup(self) -> None:
+        """Close the non-blocking login suggestion TikTok shows to anonymous visitors."""
+        if not await self.login_visible():
+            return
+        close = self.page.locator(LOGIN_CLOSE_SELECTOR).first
+        try:
+            if await close.is_visible():
+                await close.click()
+            else:
+                await self.page.keyboard.press("Escape")
+        except PlaywrightError as exc:
+            log.debug("Cannot close login popup: %s", exc)
+
+    async def _wait_hidden(self, selector: str, timeout: float) -> bool:
+        try:
+            await self._shown(selector).wait_for(state="hidden", timeout=timeout * 1000)
+        except PlaywrightError:
+            return False
+        return True
