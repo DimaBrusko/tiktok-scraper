@@ -7,7 +7,7 @@ from playwright.async_api import Error as PlaywrightError
 log = logging.getLogger(__name__)
 
 VIEWPORT = {"width": 1280, "height": 800}
-LAUNCH_ARGS = ["--disable-blink-features=AutomationControlled"]
+LAUNCH_ARGS = ["--disable-blink-features=AutomationControlled", "--hide-crash-restore-bubble"]
 
 
 async def launch_context(playwright: Playwright, profile_dir: Path) -> BrowserContext:
