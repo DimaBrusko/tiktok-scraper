@@ -4,6 +4,7 @@ import logging
 import sys
 from pathlib import Path
 
+from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import async_playwright
 
 from .browser import launch_context
@@ -91,6 +92,9 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_LOGIN
     except ScraperError as exc:
         log.error("Stopped: %s", exc)
+        return EXIT_ERROR
+    except PlaywrightError as exc:
+        log.error("Browser error: %s", exc.message.splitlines()[0])
         return EXIT_ERROR
     except KeyboardInterrupt:
         log.error("Interrupted")
