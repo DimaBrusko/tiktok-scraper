@@ -159,7 +159,8 @@ class TikTokScraper:
             data = response.data or {}
             own = [c for c in data.get("comments") or [] if str(c.get("aweme_id", video_id)) == video_id]
             collected.comments = own[: self.comments_limit]
-            collected.comments_total = to_int(data.get("total"))
+            total = to_int(data.get("total"))
+            collected.comments_total = expected if total is None else total
             log.info("Captured %d comments (total %s)", len(collected.comments), collected.comments_total)
         elif expected:
             log.error("No comments captured for video %s", video_id)

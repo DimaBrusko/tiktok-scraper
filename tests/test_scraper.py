@@ -122,6 +122,24 @@ async def test_collect_video_keeps_only_own_comments(scraper, search_page, comme
     assert collected.comments_total == 142
 
 
+async def test_comment_total_falls_back_to_search_stats(scraper, search_page, comment_page):
+    item = search_page["item_list"][0]
+    page = {key: value for key, value in comment_page.items() if key != "total"}
+
+    async def open_video(_item):
+        scraper.collector.feed(Endpoint.COMMENTS, {"aweme_id": item["id"]}, 200, json.dumps(page).encode())
+
+    async def close_video():
+        return None
+
+    scraper._open_video = open_video
+    scraper._close_video = close_video
+
+    collected = await scraper.collect_video(item)
+
+    assert collected.comments_total == item["stats"]["commentCount"]
+
+
 async def test_video_without_comments_gives_empty_list(scraper, search_page):
     item = dict(search_page["item_list"][0], stats={"commentCount": 0})
 
