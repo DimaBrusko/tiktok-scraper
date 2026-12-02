@@ -30,7 +30,7 @@ SEARCH_URL = re.compile(r"/search(/\w+)?\?")
 VIDEOS_TAB_URL = re.compile(r"/search/video\?")
 
 FIRST_TIMEOUT = 20.0
-RETRY_TIMEOUT = 12.0
+RETRY_TIMEOUT = 10.0
 RETRY_ATTEMPTS = 3
 RETRY_BASE_DELAY = 2.0
 NO_COMMENTS_TIMEOUT = 5.0
@@ -179,7 +179,8 @@ class TikTokScraper:
                 return response
             reason = response.error if response else "timeout"
             log.warning("No usable %s (%s), retry %d/%d", label, reason, attempt, RETRY_ATTEMPTS)
-            await asyncio.sleep(RETRY_BASE_DELAY * attempt)
+            if not await self.guard.check(expect_render=response is not None):
+                await asyncio.sleep(RETRY_BASE_DELAY * attempt)
             response = await self._attempt(endpoint, key, retry_action)
         if response is not None and response.ok:
             return response

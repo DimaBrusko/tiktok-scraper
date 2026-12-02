@@ -112,3 +112,25 @@ async def test_video_without_comments_gives_empty_list(scraper, search_page):
     collected = await scraper.collect_video(item)
     assert collected.comments == []
     assert collected.comments_total == 0
+
+
+async def test_captcha_after_empty_response_is_handled_before_retry(scraper, fake_page, comment_page, monkeypatch):
+    good = json.dumps(comment_page).encode()
+    handled = []
+
+    async def first_action():
+        scraper.collector.feed(Endpoint.COMMENTS, {"aweme_id": "1"}, 200, b"")
+        fake_page.shown.add(guard_module.CAPTCHA_SELECTOR)
+
+    async def retry_action():
+        scraper.collector.feed(Endpoint.COMMENTS, {"aweme_id": "1"}, 200, good)
+
+    async def handle_captcha():
+        handled.append(True)
+        fake_page.shown.clear()
+
+    monkeypatch.setattr(scraper.guard, "handle_captcha", handle_captcha)
+    response = await scraper._request(Endpoint.COMMENTS, "1", first_action, retry_action, "comments")
+
+    assert response.ok
+    assert handled == [True]

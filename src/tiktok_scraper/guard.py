@@ -69,11 +69,16 @@ class Guard:
                 deadline = loop.time() + timeout
         return None
 
-    async def captcha_appeared(self) -> bool:
-        """Detect a captcha by its container or by requests to the verification service."""
+    async def captcha_appeared(self, expect_render: bool = False) -> bool:
+        """Detect a captcha by its container or by requests to the verification service.
+
+        The widget renders a few seconds after its first request, so on a signal
+        (or when the caller expects a captcha) its container is awaited briefly.
+        """
         if await self.captcha_visible():
             return True
-        if not self.collector.consume_captcha_signal():
+        signaled = self.collector.consume_captcha_signal()
+        if not (signaled or expect_render):
             return False
         try:
             await self._shown(CAPTCHA_SELECTOR).wait_for(state="visible", timeout=CAPTCHA_RENDER_TIMEOUT * 1000)
@@ -81,10 +86,16 @@ class Guard:
             return False
         return True
 
-    async def check(self) -> None:
-        """Handle a captcha if one is on screen right now."""
-        if await self.captcha_appeared():
-            await self.handle_captcha()
+    async def check(self, expect_render: bool = False) -> bool:
+        """Handle a captcha if one is on screen; return True if there was one.
+
+        expect_render is used after an unusable API response: anti-bot answers
+        come with empty bodies and the captcha shows up right after them.
+        """
+        if not await self.captcha_appeared(expect_render):
+            return False
+        await self.handle_captcha()
+        return True
 
     async def handle_captcha(self) -> None:
         log.warning("Captcha detected: solve it in the browser window (waiting up to %ss)", int(self.captcha_timeout))
